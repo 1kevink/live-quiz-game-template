@@ -21,6 +21,7 @@ export interface Game {
   id: string;
   code: string;
   hostId: string;
+  hostWs?: WebSocket;
   questions: Question[];
   players: Player[];
   currentQuestion: number;
@@ -34,7 +35,7 @@ export interface User {
   name: string;
   password: string;
   index: string;
-  ws?: WebSocket;
+  role: 'host' | 'player';
 }
 
 export interface WSMessage {
